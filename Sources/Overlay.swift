@@ -227,7 +227,7 @@ final class OverlayController {
             case .zoom:
                 enter(Grid(rect: cell))
             case .click:
-                // ⌘ + key (or any key on the last level): click its centre without zooming in.
+                // A plain key (or ⌘ + key on the last level): click its centre without zooming in.
                 enter(Grid(rect: cell), now: true)
             case .anchor:
                 setAnchor(centre)
@@ -560,7 +560,7 @@ final class GridView: NSView {
     private func drawHint() {
         let mode = dragMode ? (dragStart == nil ? "HIGHLIGHT · pick start" : "HIGHLIGHT · pick end")
             : button == .right ? "RIGHT CLICK" : button == .middle ? "MIDDLE CLICK" : "left click"
-        drawBar("Level \(level + 1) · \(stage) · \(mode) · key = its cell · ⌘ key click it now · ⇧ key move the mouse there · ⌃ key scroll anchor, then keys scroll toward them · \(level == 0 ? "arrows shift the keys" : "arrows move the box") (⇧ further) · ⇥ cycle right / middle / left · ⌥ highlight (hold or tap) · tap ⌘ click here · space middle · ⏎ right · ⌫ back · esc cancel")
+        drawBar("Level \(level + 1) · \(stage) · \(mode) · key = click it · ⌘ key zoom into it · ⇧ key move the mouse there · ⌃ key scroll anchor, then keys scroll toward them · \(level == 0 ? "arrows shift the keys" : "arrows move the box") (⇧ further) · ⇥ cycle right / middle / left · ⌥ highlight (hold or tap) · tap ⌘ click here · space middle · ⏎ right · ⌫ back · esc cancel")
     }
 
     /// The hint bar along the bottom of the screen.

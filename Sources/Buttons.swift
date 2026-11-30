@@ -60,19 +60,19 @@ struct ModeChoice {
     }
 }
 
-/// What a grid key press does, by the modifiers held: ⌘ clicks its cell now
-/// (without zooming in), ⌃ sets the scroll anchor there, ⇧ moves the mouse there.
-/// A plain press scrolls while an anchor is set (`anchored`), otherwise zooms in,
-/// or clicks on the last level (`clicks`).
+/// What a grid key press does, by the modifiers held: ⌘ zooms into its cell (or
+/// clicks it on the last level, `clicks`; while an anchor is set, clicks it), ⌃ sets
+/// the scroll anchor there, ⇧ moves the mouse there. A plain press scrolls while an
+/// anchor is set (`anchored`), otherwise clicks its cell now.
 enum KeyAction {
     case zoom, click, anchor, scroll, move
 
     init(flags: CGEventFlags, clicks: Bool, anchored: Bool = false) {
-        if flags.contains(.maskCommand) { self = .click }
+        if flags.contains(.maskCommand) { self = clicks || anchored ? .click : .zoom }
         else if flags.contains(.maskControl) { self = .anchor }
         else if flags.contains(.maskShift) { self = .move }
         else if anchored { self = .scroll }
-        else { self = clicks ? .click : .zoom }
+        else { self = .click }
     }
 }
 

@@ -54,19 +54,21 @@ extension GridTests {
     }
 
     static func modifiersPickKeyAction() {
-        check(KeyAction(flags: [], clicks: false) == .zoom, "plain key zooms")
+        check(KeyAction(flags: [], clicks: false) == .click, "plain key clicks now")
         check(KeyAction(flags: [], clicks: true) == .click, "plain key clicks on the last level")
-        check(KeyAction(flags: .maskCommand, clicks: false) == .click, "⌘ + key clicks now")
+        check(KeyAction(flags: .maskCommand, clicks: false) == .zoom, "⌘ + key zooms")
+        check(KeyAction(flags: .maskCommand, clicks: true) == .click, "⌘ + key clicks on the last level")
         check(KeyAction(flags: .maskControl, clicks: true) == .anchor, "⌃ + key sets the anchor, even on the last level")
         check(KeyAction(flags: .maskShift, clicks: true) == .move, "⇧ + key moves the mouse, even on the last level")
-        check(KeyAction(flags: [.maskCommand, .maskShift, .maskControl], clicks: false) == .click, "⌘ beats ⌃ and ⇧")
+        check(KeyAction(flags: [.maskCommand, .maskShift, .maskControl], clicks: false) == .zoom, "⌘ beats ⌃ and ⇧")
         check(KeyAction(flags: [.maskControl, .maskShift], clicks: false) == .anchor, "⌃ beats ⇧")
         check(KeyAction(flags: [], clicks: false, anchored: true) == .scroll, "anchored: a plain key scrolls")
         check(KeyAction(flags: [], clicks: true, anchored: true) == .scroll, "anchored: even on the last level")
         check(KeyAction(flags: .maskControl, clicks: false, anchored: true) == .anchor, "anchored: ⌃ + key moves the anchor")
         check(KeyAction(flags: .maskCommand, clicks: false, anchored: true) == .click, "anchored: ⌘ + key still clicks")
         check(KeyAction(flags: .maskShift, clicks: false, anchored: true) == .move, "anchored: ⇧ + key still moves the mouse")
-        check(KeyAction(flags: .maskAlternate, clicks: false) == .zoom, "⌥ + key still zooms (it picks highlight)")
+        check(KeyAction(flags: .maskAlternate, clicks: false) == .click, "⌥ + key still clicks (it picks highlight)")
+        check(KeyAction(flags: [.maskAlternate, .maskCommand], clicks: false) == .zoom, "⌥⌘ + key zooms (it picks highlight)")
     }
 
     static func tapsToggleAndExclude() {

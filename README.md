@@ -14,20 +14,20 @@ A S D F G H J K L ;
 Z X C V B N M , . /
 ```
 
-Each level takes **one key press**: press a key to zoom into its cell (e.g. `F`). The
-grid redraws inside that cell, and on the last level (2 by default) the press **clicks**
-the cell's centre. So a normal click is two keys: `F` `J`.
+Press a key to **click** its cell's centre right away (e.g. `F`). For more precision, hold
+**`⌘`** and press a key to zoom into its cell instead: the grid redraws inside that cell,
+one level per press, and on the last level (2 by default) `⌘` + key clicks too. So a
+precise click is `⌘F` then `J`.
 
-Hold a modifier to do something else with the key instead of zooming in:
+Hold another modifier to do something else with the key:
 
-- **`⌘` + key** clicks that key's centre right away, on any level.
 - **`⇧` + key** just moves the mouse there; tap `⌘` to click where it is.
 - **`⌃` + key** sets a scroll anchor there (an orange dot) and hides the grid, so you can
   see what scrolls. Its keys still work: from then on **any key** scrolls the view under
   the anchor toward where that key sits on the grid, by how far it is from the anchor:
   with the anchor on `Q`, `Z` scrolls down two rows' worth (what was at `Z` comes up to
   `Q`), and pressing it again scrolls as far again. `⌃` + another key moves the anchor;
-  `⌫` (or `⌃` + the anchor's key) drops it and brings the grid back. `⌘` + key still clicks.
+  `⌫` (or `⌃` + the anchor's key) drops it and brings the grid back. `⌘` + key clicks.
 
 For more precision, the **arrows shift the grid** a sixteenth of a cell that way (`⇧` +
 arrow: a quarter of a cell). The grid wraps round, so keys pushed off one edge come back on the
@@ -37,7 +37,7 @@ even off the screen's edge (it stops with one row / column still on it) — hand
 puts the keys (or the box) back (`defaults write local.keypoint shiftStep -float 0.0625`
 sets the step; `⇧` is four steps).
 
-A key whose cell is small enough (40pt or less either way — `defaults write local.keypoint
+A `⌘` + key whose cell is small enough (40pt or less either way — `defaults write local.keypoint
 clickSize -float 40`) clicks its centre right away instead of zooming another level, e.g.
 with `levels` set to 3. The hint bar shows whether the next key *zooms*, *clicks*, *scrolls*
 or *moves the mouse*.
@@ -61,9 +61,9 @@ overrides the current mode. Leaving highlight drops a picked start.
 | triple-tap `⌘` | double-click there (selects a word) — a 4th tap makes it a triple-click |
 | `Tab` | cycle the button: left → right → middle → left |
 | tap `⌥` | highlight mode: pick a start, then an end, and Keypoint drags between them (tap again to turn off) |
-| hold `⌥` on any press | turn highlight mode on from that press (e.g. `⌥F` `J` sets the start) |
-| a key | zoom into its cell (clicks its centre on the last level) |
-| `⌘` + key | click that key's centre now, without zooming in |
+| hold `⌥` on any press | turn highlight mode on from that press (e.g. `⌥F` sets the start at `F`, `⌥⌘F` `J` zooms in first) |
+| a key | click that key's centre now |
+| `⌘` + key | zoom into its cell (clicks its centre on the last level) |
 | `⇧` + key | move the mouse to that key's centre |
 | `⌃` + key | set the scroll anchor there and hide the grid; then every key scrolls from the anchor toward that key, by the distance between them |
 | arrow | shift the keys a sixteenth of a cell that way; they wrap round the edges. Zoomed in: move the whole box a sixteenth of its size |
