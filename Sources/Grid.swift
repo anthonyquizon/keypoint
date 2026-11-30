@@ -102,10 +102,11 @@ struct Grid: Equatable {
         return g
     }
 
-    /// A selection this thin (≤ `size` points either way) is clicked at its
-    /// centre at once instead of zooming another level.
-    static func isClickSize(_ r: CGRect, size: CGFloat) -> Bool {
-        r.width <= size || r.height <= size
+    /// Its cells are already `minCell` (or smaller) both ways, so zooming into one
+    /// would only grow back to this size: drilling down stops here.
+    func isSmallest(minCell: CGSize) -> Bool {
+        let c = cell(row: 0, col: 0)
+        return c.width <= minCell.width + 0.5 && c.height <= minCell.height + 0.5
     }
 
     /// This grid, grown around its centre so every cell is at least `minCell` and

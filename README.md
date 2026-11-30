@@ -16,8 +16,8 @@ Z X C V B N M , . /
 
 Press a key to **click** its cell's centre right away (e.g. `F`). For more precision, hold
 **`⌘`** and press a key to zoom into its cell instead: the grid redraws inside that cell,
-one level per press, and on the last level (2 by default) `⌘` + key clicks too. So a
-precise click is `⌘F` then `J`.
+and every `⌘` + key zooms in again, until the cells reach their smallest (18pt); from then
+`⌘` + key clicks too. So a precise click is `⌘F` then `J`, or `⌘F` `⌘J` `K` for finer still.
 
 Hold another modifier to do something else with the key:
 
@@ -37,9 +37,7 @@ even off the screen's edge (it stops with one row / column still on it) — hand
 puts the keys (or the box) back (`defaults write local.keypoint shiftStep -float 0.0625`
 sets the step; `⇧` is four steps).
 
-A `⌘` + key whose cell is small enough (40pt or less either way — `defaults write local.keypoint
-clickSize -float 40`) clicks its centre right away instead of zooming another level, e.g.
-with `levels` set to 3. The hint bar shows whether the next key *zooms*, *clicks*, *scrolls*
+The hint bar shows whether the next key *zooms*, *clicks*, *scrolls*
 or *moves the mouse*.
 
 To **highlight** (or drag anything), tap `⌥` while the grid is up (or hold it on any press). Your next pick marks
@@ -63,7 +61,7 @@ overrides the current mode. Leaving highlight drops a picked start.
 | tap `⌥` | highlight mode: pick a start, then an end, and Keypoint drags between them (tap again to turn off) |
 | hold `⌥` on any press | turn highlight mode on from that press (e.g. `⌥F` sets the start at `F`, `⌥⌘F` `J` zooms in first) |
 | a key | click that key's centre now |
-| `⌘` + key | zoom into its cell (clicks its centre on the last level) |
+| `⌘` + key | zoom into its cell; again to zoom further, down to 18pt cells (then it clicks its centre) |
 | `⇧` + key | move the mouse to that key's centre |
 | `⌃` + key | set the scroll anchor there and hide the grid; then every key scrolls from the anchor toward that key, by the distance between them |
 | arrow | shift the keys a sixteenth of a cell that way; they wrap round the edges. Zoomed in: move the whole box a sixteenth of its size |
@@ -124,7 +122,6 @@ project needed).
 ## Settings
 
 ```sh
-defaults write local.keypoint levels -int 2   # key presses per click (default 2)
 defaults write local.keypoint highlightNudge -float 4   # points each highlight end moves outward
 defaults write local.keypoint shiftStep -float 0.0625   # fraction of a cell an arrow shifts the keys (zoomed in: of the box it moves)
 ```

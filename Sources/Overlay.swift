@@ -26,13 +26,6 @@ final class OverlayController {
     /// each key scrolls by how far that key is from it.
     private var scrollAnchor: CGPoint?
 
-    /// Number of key presses (levels) before the click fires.
-    /// Change with:  defaults write local.keypoint levels -int 3
-    var maxLevels: Int {
-        let v = UserDefaults.standard.integer(forKey: "levels")
-        return v > 0 ? v : 2
-    }
-
     /// How far (points) each end of a highlight moves outward so the characters
     /// under the start and end are included. About half a character.
     /// Change with:  defaults write local.keypoint highlightNudge -float 4
@@ -42,19 +35,9 @@ final class OverlayController {
     }
 
     /// Smallest grid cell (points): enough for the smallest key label (8pt
-    /// with its pill). Grids that would be finer grow to this instead.
+    /// with its pill). Grids that would be finer grow to this instead, so it's
+    /// also how far ⌘ + key can drill down.
     private let minCellSize = CGSize(width: 18, height: 18)
-
-    /// The next key press clicks rather than zooming.
-    private var isFinalLevel: Bool { history.count + 1 >= maxLevels }
-
-    /// A key's cell at most this many points either way clicks at once
-    /// instead of zooming (e.g. with `levels` set to 3).
-    /// Change with:  defaults write local.keypoint clickSize -float 80
-    var clickSize: CGFloat {
-        let v = UserDefaults.standard.object(forKey: "clickSize") as? Double
-        return CGFloat(v ?? 40)
-    }
 
     /// Fraction of a cell an arrow shifts the keys; ⇧ + arrow shifts four times as
     /// far (a sixteenth and a quarter of a cell by default). Drilled down, the fraction
@@ -65,10 +48,10 @@ final class OverlayController {
         return CGFloat(v ?? 0.0625)
     }
 
-    /// The next key clicks: the last level, or its cell is small enough.
-    /// (Cells are all the same size, so any one tells.)
+    /// ⌘ + key clicks instead of zooming: the cells are as small as they get, so
+    /// zooming in wouldn't shrink the grid any further.
     private var nextKeyClicks: Bool {
-        isFinalLevel || Grid.isClickSize(grid.cell(row: 0, col: 0), size: clickSize)
+        grid.isSmallest(minCell: minCellSize)
     }
 
     /// Button a click would use now: the Tab-chosen one (left for a highlight).
@@ -227,7 +210,7 @@ final class OverlayController {
             case .zoom:
                 enter(Grid(rect: cell))
             case .click:
-                // A plain key (or ⌘ + key on the last level): click its centre without zooming in.
+                // A plain key (or ⌘ + key once the cells can't shrink): click its centre.
                 enter(Grid(rect: cell), now: true)
             case .anchor:
                 setAnchor(centre)
@@ -256,9 +239,9 @@ final class OverlayController {
         Mouse.scroll(at: global(anchor), by: delta)
     }
 
-    /// Move to `next`: click at its focus on the last level (or `now`), otherwise zoom into it.
+    /// Move to `next`: click at its focus (`now`), otherwise zoom into it.
     private func enter(_ next: Grid, now: Bool = false) {
-        let clicks = now || isFinalLevel || Grid.isClickSize(next.rect, size: clickSize)
+        let clicks = now
         history.append(grid)
         grid = next
 

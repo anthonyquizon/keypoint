@@ -32,7 +32,7 @@ struct GridTests {
         legibleStaysOnScreen()
         legibleBringsAWrappedKeyOnScreen()
         inclusiveDragWidensOutward()
-        smallPicksClickAtOnce()
+        drillingStopsAtSmallestCells()
         shiftMovesTheKeys()
         shiftWrapsRound()
         slideMovesTheBox()
@@ -122,11 +122,20 @@ struct GridTests {
         check(l.focus == CGPoint(x: 0, y: 735), "focus still the key's centre")
     }
 
-    static func smallPicksClickAtOnce() {
-        check(Grid.isClickSize(CGRect(x: 0, y: 0, width: 20, height: 24), size: 24), "≤ size both ways clicks")
-        check(Grid.isClickSize(CGRect(x: 0, y: 0, width: 20, height: 300), size: 24), "narrow enough clicks")
-        check(Grid.isClickSize(CGRect(x: 0, y: 0, width: 300, height: 10), size: 24), "short enough clicks")
-        check(!Grid.isClickSize(CGRect(x: 0, y: 0, width: 30, height: 30), size: 24), "too big both ways zooms")
+    static func drillingStopsAtSmallestCells() {
+        let m = CGSize(width: 18, height: 18)
+        check(Grid(rect: CGRect(x: 0, y: 0, width: 180, height: 72)).isSmallest(minCell: m), "18pt cells: smallest")
+        check(!Grid(rect: CGRect(x: 0, y: 0, width: 180, height: 90)).isSmallest(minCell: m), "taller cells: can still shrink")
+        check(!Grid(rect: CGRect(x: 0, y: 0, width: 1440, height: 900)).isSmallest(minCell: m), "whole screen: zooms")
+        // Drilling down a 1440×900 screen ends at 18pt cells, then stops shrinking.
+        var g = Grid(rect: CGRect(x: 0, y: 0, width: 1440, height: 900))
+        let screen = g.rect
+        var levels = 0
+        while !g.isSmallest(minCell: m) && levels < 10 {
+            g = Grid(rect: g.cell(row: 1, col: 3)).legible(minCell: m, within: screen)
+            levels += 1
+        }
+        check(levels < 10 && g.isSmallest(minCell: m), "drilling down stops at the smallest cells")
     }
 
     static func inclusiveDragWidensOutward() {
