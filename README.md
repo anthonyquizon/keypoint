@@ -32,10 +32,10 @@ Hold another modifier to do something else with the key:
 For more precision, the **arrows shift the grid** a sixteenth of a cell that way (`⇧` +
 arrow: half a cell). The grid wraps round, so keys pushed off one edge come back on the
 other, and every key still clicks its centre. Once you've zoomed in, the arrows **move the
-whole box** instead: a sixteenth of its own size that way (`⇧`: half), keys and mouse with it,
+whole box** instead: a sixteenth of its own size that way (`⇧`: half one of its cells), keys and mouse with it,
 even off the screen's edge (it stops with one row / column still on it) — handy when what you want sits just across its border. `⌫`
 puts the keys (or the box) back (`defaults write local.keypoint shiftStep -float 0.0625`
-sets the step; `⇧` is eight steps).
+sets the step; `⇧` is eight steps, or half a cell of the box once zoomed in).
 
 The hint bar shows whether the next key *zooms*, *clicks*, *scrolls*
 or *moves the mouse*.
@@ -65,7 +65,7 @@ overrides the current mode. Leaving highlight drops a picked start.
 | `⇧` + key | move the mouse to that key's centre |
 | `⌃` + key | set the scroll anchor there and hide the grid; then every key scrolls from the anchor toward that key, by the distance between them |
 | arrow | shift the keys a sixteenth of a cell that way; they wrap round the edges. Zoomed in: move the whole box a sixteenth of its size |
-| `⇧` + arrow | shift the keys half a cell (zoomed in: move the box half its size) |
+| `⇧` + arrow | shift the keys half a cell (zoomed in: move the box half one of its cells) |
 | `Space` | middle-click now at the centre of the current box |
 | `Return` | right-click now at the centre of the current box |
 | `⌫` | drop the scroll anchor, put shifted keys (or a moved box) back, or go back a level |

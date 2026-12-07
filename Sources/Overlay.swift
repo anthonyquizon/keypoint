@@ -41,7 +41,7 @@ final class OverlayController {
 
     /// Fraction of a cell an arrow shifts the keys; ⇧ + arrow shifts eight times as
     /// far (a sixteenth and half a cell by default). Drilled down, the fraction
-    /// of the box an arrow moves it.
+    /// of the box an arrow moves it (⇧ + arrow: half one of the box's cells).
     /// Change with:  defaults write local.keypoint shiftStep -float 0.0625
     var shiftStep: CGFloat {
         let v = UserDefaults.standard.object(forKey: "shiftStep") as? Double
@@ -186,13 +186,15 @@ final class OverlayController {
         case _ where KeyLayout.arrows[code] != nil:
             // Arrows shift the keys a step that way (⇧: eight steps). It wraps: keys
             // pushed past one edge come back on the other. Drilled down, they move the
-            // whole box instead (a step of its own size), and the mouse with it.
+            // whole box instead (a step of its own size; ⇧: half one of its cells),
+            // and the mouse with it.
             guard let dir = KeyLayout.arrows[code] else { return }
-            let step = shiftStep * (flags.contains(.maskShift) ? 8 : 1)
+            let shift = flags.contains(.maskShift)
             if history.isEmpty {
-                grid = grid.shifted(dir, by: step)
+                grid = grid.shifted(dir, by: shiftStep * (shift ? 8 : 1))
             } else {
-                grid = grid.slid(dir, by: step, within: view.bounds)
+                grid = shift ? grid.slid(dir, cells: 0.5, within: view.bounds)
+                             : grid.slid(dir, by: shiftStep, within: view.bounds)
                 // The box can hang off the screen; keep the mouse on it.
                 let b = view.bounds
                 moveCursor(to: global(CGPoint(x: min(max(grid.focus.x, b.minX), b.maxX - 1),

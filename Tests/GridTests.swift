@@ -215,6 +215,8 @@ struct GridTests {
         var moved = g
         moved.focus = CGPoint(x: 410, y: 110)   // ⇧ + key moved the mouse
         check(moved.slid(.left, by: 0.25, within: rect).focus == CGPoint(x: 360, y: 110), "a moved focus goes with it too")
+        check(g.slid(.right, cells: 0.5, within: rect).rect == box.offsetBy(dx: 10, dy: 0), "→ half a cell = 10pt right")
+        check(g.slid(.down, cells: 0.5, within: rect).rect == box.offsetBy(dx: 0, dy: 10), "↓ half a cell = 10pt down")
     }
 
     /// The box can hang off the screen's edge, but stops with one row / column on it.

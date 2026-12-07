@@ -82,6 +82,16 @@ struct Grid: Equatable {
         return moved(by: d)
     }
 
+    /// This grid slid `cells` of its own cells toward `direction` (see `slid(_:by:within:)`).
+    func slid(_ direction: Direction, cells: CGFloat, within bounds: CGRect) -> Grid {
+        let count: Int
+        switch direction {
+        case .up, .down:    count = KeyLayout.rowCount
+        case .left, .right: count = KeyLayout.columnCount
+        }
+        return slid(direction, by: cells / CGFloat(count), within: bounds)
+    }
+
     /// Its keys are shifted, or the whole grid has been slid.
     var isShifted: Bool { offset != .zero || slide != .zero }
 
