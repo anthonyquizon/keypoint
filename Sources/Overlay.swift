@@ -39,9 +39,9 @@ final class OverlayController {
     /// also how far ⌘ + key can drill down.
     private let minCellSize = CGSize(width: 18, height: 18)
 
-    /// Fraction of a cell an arrow shifts the keys; ⇧ + arrow shifts eight times as
-    /// far (a sixteenth and half a cell by default). Drilled down, the fraction
-    /// of the box an arrow moves it (⇧ + arrow: half one of the box's cells).
+    /// Fraction of a cell an arrow shifts the keys; ⇧ + arrow shifts half as far
+    /// (a sixteenth and a thirty-second by default). Drilled down, the fraction
+    /// of the box an arrow moves it (⇧ + arrow: half that).
     /// Change with:  defaults write local.keypoint shiftStep -float 0.0625
     var shiftStep: CGFloat {
         let v = UserDefaults.standard.object(forKey: "shiftStep") as? Double
@@ -184,17 +184,16 @@ final class OverlayController {
             modeChanged()
             refresh()
         case _ where KeyLayout.arrows[code] != nil:
-            // Arrows shift the keys a step that way (⇧: eight steps). It wraps: keys
+            // Arrows shift the keys a step that way (⇧: half a step). It wraps: keys
             // pushed past one edge come back on the other. Drilled down, they move the
-            // whole box instead (a step of its own size; ⇧: half one of its cells),
-            // and the mouse with it.
+            // whole box instead (a step of its own size; ⇧: half that), and the mouse
+            // with it.
             guard let dir = KeyLayout.arrows[code] else { return }
-            let shift = flags.contains(.maskShift)
+            let step = shiftStep * (flags.contains(.maskShift) ? 0.5 : 1)
             if history.isEmpty {
-                grid = grid.shifted(dir, by: shiftStep * (shift ? 8 : 1))
+                grid = grid.shifted(dir, by: step)
             } else {
-                grid = shift ? grid.slid(dir, cells: 0.5, within: view.bounds)
-                             : grid.slid(dir, by: shiftStep, within: view.bounds)
+                grid = grid.slid(dir, by: step, within: view.bounds)
                 // The box can hang off the screen; keep the mouse on it.
                 let b = view.bounds
                 moveCursor(to: global(CGPoint(x: min(max(grid.focus.x, b.minX), b.maxX - 1),
@@ -545,7 +544,7 @@ final class GridView: NSView {
     private func drawHint() {
         let mode = dragMode ? (dragStart == nil ? "HIGHLIGHT · pick start" : "HIGHLIGHT · pick end")
             : button == .right ? "RIGHT CLICK" : button == .middle ? "MIDDLE CLICK" : "left click"
-        drawBar("Level \(level + 1) · \(stage) · \(mode) · key = click it · ⌘ key zoom into it · ⇧ key move the mouse there · ⌃ key scroll anchor, then keys scroll toward them · \(level == 0 ? "arrows shift the keys" : "arrows move the box") (⇧ further) · ⇥ cycle right / middle / left · ⌥ highlight (hold or tap) · tap ⌘ click here · space middle · ⏎ right · ⌫ back · esc cancel")
+        drawBar("Level \(level + 1) · \(stage) · \(mode) · key = click it · ⌘ key zoom into it · ⇧ key move the mouse there · ⌃ key scroll anchor, then keys scroll toward them · \(level == 0 ? "arrows shift the keys" : "arrows move the box") (⇧ finer) · ⇥ cycle right / middle / left · ⌥ highlight (hold or tap) · tap ⌘ click here · space middle · ⏎ right · ⌫ back · esc cancel")
     }
 
     /// The hint bar along the bottom of the screen.
